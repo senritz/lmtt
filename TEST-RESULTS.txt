@@ -1,0 +1,29 @@
+Web v0.1.0 — Verification
+Basis: Alpha v0.3.19 fix2. Original source untouched.
+Executed with Node.js and bundled browser-compatible modules against original Alpha samples:
+PASS 12 JPEG pages from ZIP, natural ordering, CRC
+PASS annotation model + SHA-256 source identity
+PASS marquee all four corners, inclusive edges and rotated corner checks
+PASS desktop-format .lapinm/.mtta project ZIP roundtrip
+PASS undo/redo
+PASS page reorder & source match
+PASS 120,000 px sample rejected
+PASS 30,000 px header accepted, 30,001 px rejected (header limit)
+PASS exact/contains/similar search, typography, consistency
+PASS 12-page image PDF export, note + reply, reordered
+PASS original PDF annotations imported (3 notes, 3 replies, 1 invalid/orphan skipped with notice)
+PASS output PDF Unicode author/text, IRT reply ref, unmanaged Link retained
+PASS 250-page local range PDF source
+TOTAL 13
+Actual Chromium 133 headless browser UI:
+PASS startup; new project; Alpha 12-page ZIP; image decode; add note by drag; multilingual text editing; reply; project ZIP download; reopen; source reconnect; existing note restored; PDF load/render/annotation import.
+Observed: 0 JS page errors; 0 external network requests in these scenarios. 1 expected skipped PDF annotation warning.
+Limits: Firefox and macOS Safari not executed; no timing claim; no Windows desktop roundtrip. Korean/English spelling adapter is not full Hunspell. Large PNG/JPG decode and browser resource ceilings require additional tests. PDF coordinate shapes/links/forms/export edge cases require real test corpus.
+
+Additional browser check after export buffer-lifetime and marquee/wheel handling updates:
+PASS 1,200×30,000px JPEG actual browser decode.
+PASS 1,200×30,000px PNG actual browser decode and scroll (rendered scroll height 17,566px).
+PASS both long images exported to a two-page PDF; physical height reduced to 14,399 pt after confirmation; embedded image resolution remained 1,200×30,000 for both.
+PASS actual browser local dictionary worker: hello + zzzxqvzz; 사람이 + 뛟쀍쀍 (known word/affix accepted, deliberately invalid word flagged).
+PASS repeated Chromium UI import/edit/save/reopen/reconnect/PDF viewer after update.
+0 JS page errors, 0 external requests during both browser checks.

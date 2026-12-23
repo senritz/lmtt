@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Lapin Manga Translation Tool</title><link rel="stylesheet" href="css/app.css"><script defer src="lib/pako.js"></script><script defer src="lib/hash.js"></script><script defer src="lib/pdf-lib.js"></script><script type="module" src="js/app.mjs"></script></head>
+<body>
+<header id="menubar" aria-label="Menu">
+ <div class="menus" id="menus"></div><div class="appname">Lapin Manga Translation Tool <span>Web v0.1.0</span></div>
+</header>
+<div id="toolbar">
+ <div class="toolgroup"><button data-action="new" data-tip="새 프로젝트" aria-label="New project">＋</button><button data-action="openProject" data-tip="프로젝트 열기">▣</button><button data-action="openDoc" data-tip="원고 열기">▤</button><button data-action="save" data-tip="프로젝트 저장">▾ <span data-i18n="저장">저장</span></button></div>
+ <div id="projectLabel" class="project-title">—</div>
+ <button data-action="direction" id="direction" title="Reading direction">좌 → 우</button>
+ <button data-action="settings" data-tip="환경설정">⚙</button>
+</div>
+<main id="workspace">
+ <aside id="manuscripts" class="panel">
+  <div class="panel-heading"><span data-i18n="원고 목록">원고 목록</span><div><button data-action="openDoc" data-tip="원고 열기">＋</button><button data-action="toggleLeft" aria-label="Collapse">‹</button></div></div>
+  <div id="manuscriptList" class="manuscript-list"></div>
+  <div class="panel-foot"><button data-action="openFolder" data-i18n="원고 폴더 열기…">원고 폴더 열기…</button></div>
+ </aside>
+ <div class="splitter" data-side="left" aria-label="Resize manuscripts"></div>
+ <section id="center">
+  <div id="tabs" role="tablist"></div>
+  <div id="viewport" tabindex="0" aria-label="Manuscript viewer"><div id="surface"></div><div id="empty"><div data-i18n="프로젝트를 생성하거나 불러온 후 원고를 열어 주세요.">프로젝트를 생성하거나 불러온 후 원고를 열어 주세요.</div><div class="empty-buttons"><button data-action="new" data-i18n="새 프로젝트">새 프로젝트</button><button data-action="openProject" data-i18n="프로젝트 열기">프로젝트 열기</button></div></div></div>
+  <div id="viewtools"><div class="toolgroup"><button data-action="left" aria-label="Previous or left page">◀</button><input id="pageNumber" type="number" min="1" value="1" aria-label="Page"><span id="pageTotal">/ 0</span><button data-action="right" aria-label="Next or right page">▶</button><button data-action="pagePicker" data-tip="페이지 선택">▦</button><label class="tiny"><input type="checkbox" id="wheelPage"><span data-i18n="휠 스크롤로 페이지 이동">휠 스크롤로 페이지 이동</span></label></div><div class="toolgroup"><button data-action="zoomOut" aria-label="Zoom out">−</button><input id="zoom" value="100%" aria-label="Zoom"><button data-action="zoomIn" aria-label="Zoom in">＋</button><button data-action="actual">100%</button><button data-action="fitWidth" data-i18n="너비 맞춤">너비 맞춤</button><button data-action="fitHeight" data-i18n="높이 맞춤">높이 맞춤</button></div></div>
+ </section>
+ <div class="splitter" data-side="right" aria-label="Resize annotations"></div>
+ <aside id="annotations" class="panel">
+  <div class="panel-heading"><span data-i18n="주석 목록">주석 목록</span><button data-action="toggleRight" aria-label="Collapse">›</button></div>
+  <div id="notetools"><div class="toolgroup"><button data-action="mouse" data-tip="마우스 모드" class="on">V</button><button data-action="add" data-tip="주석 추가 모드">T</button><button data-action="edit" data-tip="주석 편집 모드">R</button><button data-action="visibility" data-tip="주석 표시 전환">H</button><select id="category" aria-label="Category"></select></div><div class="toolgroup"><select id="scope" aria-label="Annotation scope"><option value="page" data-i18n="현재 페이지">현재 페이지</option><option value="all" data-i18n="모든 페이지">모든 페이지</option></select><button data-action="undo" data-tip="실행 취소">↶</button><button data-action="redo" data-tip="다시 실행">↷</button><button data-action="delete" data-tip="삭제">⌫</button></div></div>
+  <div id="noteList" tabindex="0"></div>
+ </aside>
+</main>
+<footer><button data-action="toggleLeft" data-tip="원고 목록 표시">◧</button><button data-action="toggleRight" data-tip="주석 목록 표시">◨</button><span id="status" role="status">준비</span><span id="selectionInfo"></span><span id="dirty"></span></footer>
+<input type="file" id="projectInput" accept=".lapinm,.zip,.mtta,.mttbak" multiple hidden>
+<input type="file" id="docInput" accept=".png,.jpg,.jpeg,.pdf,.zip,.cbz" multiple hidden>
+<input type="file" id="folderInput" webkitdirectory directory multiple hidden>
+<input type="file" id="settingsInput" accept=".json" hidden>
+<dialog id="dialog"><form method="dialog" id="dialogForm"><div class="dialog-head"><h2 id="dialogTitle"></h2><button value="cancel" aria-label="Close">×</button></div><div id="dialogBody"></div><div class="dialog-foot" id="dialogFoot"></div></form></dialog>
+<div id="contextMenu" hidden></div><div id="busy" hidden><div class="busy-box"><span class="spinner"></span><span id="busyText"></span></div></div>
+<noscript>JavaScript is required.</noscript>
+</body></html>
