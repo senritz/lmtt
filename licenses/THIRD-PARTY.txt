@@ -1,0 +1,35 @@
+Lapin Manga Translation Tool — Web v0.1.0
+Third-party notices
+
+PDF.js 5.6.205 — Apache-2.0 — Mozilla contributors — https://mozilla.github.io/pdf.js/
+See pdfjs-LICENSE.txt and notices alongside the bundled PDF.js WASM/fonts/CMaps.
+
+@pdf-lib/standard-fonts 1.0.0 — MIT
+  pdf-lib_standard-fonts-LICENSE.md
+
+@pdf-lib/upng 1.0.1 — MIT
+  pdf-lib_upng-LICENSE
+
+hash.js 1.1.7 — MIT
+  hash.js-LICENSE.txt
+
+inherits 2.0.4 — ISC
+  inherits-LICENSE
+
+minimalistic-assert 1.0.1 — ISC
+  minimalistic-assert-LICENSE
+
+pako 1.0.11 — (MIT AND Zlib)
+  pako-LICENSE
+
+pdf-lib 1.17.1 — MIT
+  pdf-lib-LICENSE.md
+
+tslib 1.14.1 — 0BSD
+  tslib-CopyrightNotice.txt
+  tslib-LICENSE.txt
+
+English Hunspell dictionary en_US — original Alpha distribution, see en_US-LICENSE.txt.
+Korean Hunspell dictionary 0.7.92 — GPL-3.0 per upstream distribution. Unmodified generated ko.aff/ko.dic. Corresponding source is included as hunspell-dict-ko-0.7.92-source.zip. See ko-LICENSE.md and accompanying license texts.
+
+The application code is separate from these libraries and dictionary assets. This notice does not grant third-party rights beyond the listed licenses.
